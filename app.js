@@ -254,8 +254,17 @@ categoryBtns.forEach(btn => {
     });
 });
 
+const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+const sidebar = document.querySelector('.sidebar');
+
+mobileMenuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('mobile-active');
+});
+
+// Close sidebar on navigation (mobile)
 navItems.forEach(item => {
     item.addEventListener('click', () => {
+        sidebar.classList.remove('mobile-active');
         switchView(item.dataset.view);
     });
 });
